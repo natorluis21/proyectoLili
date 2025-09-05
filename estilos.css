@@ -1,0 +1,514 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(135deg, #f8fbff 0%, #e8f4fd 50%, #d4e9f7 100%);
+    color: #2c5282;
+}
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 220px;
+    height: 100vh;
+    background: linear-gradient(180deg, #1a1a1a 0%, #2d2d2d 100%);
+    color: #e6c15b;
+    box-shadow: 4px 0 20px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    padding: 24px 16px;
+    font-size: 1.3em;
+    font-weight: bold;
+    gap: 10px;
+    color: #e6c15b;
+    border-bottom: 1px solid #333;
+}
+
+.logo i {
+    color: #ffd700;
+    font-size: 2em;
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar nav ul li {
+    margin: 4px 0;
+}
+
+.sidebar nav ul li a {
+    display: flex;
+    align-items: center;
+    color: #cbd5e0;
+    text-decoration: none;
+    padding: 14px 24px;
+    font-size: 1em;
+    transition: all 0.3s ease;
+    gap: 12px;
+    border-radius: 0 25px 25px 0;
+    margin-right: 8px;
+}
+
+.sidebar nav ul li a:hover {
+    background: linear-gradient(90deg, #e6c15b 0%, #ffd700 100%);
+    color: #1a1a1a;
+    transform: translateX(4px);
+}
+
+.sidebar nav ul li a.active {
+    background: linear-gradient(90deg, #ffd700 0%, #e6c15b 100%);
+    color: #1a1a1a;
+}
+
+.main-content {
+    margin-left: 220px;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(135deg, #f8fbff 0%, #e8f4fd 100%);
+}
+
+.header {
+    background: #ffffff;
+    padding: 16px 32px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-bottom: 2px solid #e2e8f0;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+.user-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    font-size: 1em;
+    color: #2d3748;
+}
+
+.logout {
+    color: #e53e3e;
+    text-decoration: none;
+    font-weight: bold;
+    transition: color 0.2s;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: 1px solid #fed7d7;
+}
+
+.logout:hover {
+    color: #ffffff;
+    background: #e53e3e;
+}
+
+.dashboard {
+    display: flex;
+    gap: 24px;
+    padding: 32px;
+    flex-wrap: wrap;
+}
+
+/* Estilos específicos para la página de pacientes */
+.dashboard.pacientes-page {
+    display: block;
+    padding: 32px;
+}
+
+.dashboard.pacientes-page .card.info-box {
+    max-width: none;
+    width: 100%;
+    margin-bottom: 0;
+    padding: 0;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 10px;
+}
+
+.controls-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0;
+    padding: 20px 24px;
+    background: linear-gradient(90deg, #edf2f7 0%, #f7fafc 100%);
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.show-entries {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #4a5568;
+}
+
+.search-input {
+    padding: 8px 12px;
+    border: 2px solid #cbd5e0;
+    border-radius: 8px;
+    width: 250px;
+    transition: border-color 0.2s;
+}
+
+.search-input:focus {
+    border-color: #4299e1;
+    outline: none;
+}
+
+.pagination-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0;
+    padding: 20px 24px;
+    background: linear-gradient(90deg, #edf2f7 0%, #f7fafc 100%);
+    border-top: 1px solid #e2e8f0;
+    color: #4a5568;
+}
+
+.pagination {
+    display: flex;
+    gap: 4px;
+}
+
+.card.info-box {
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    padding: 24px;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    min-width: 200px;
+    flex: 1;
+    border: 1px solid #e2e8f0;
+}
+
+.card.info-box i {
+    font-size: 2.2em;
+    color: #4299e1;
+}
+
+.card-title {
+    font-size: 1.1em;
+    color: #2d3748;
+    font-weight: bold;
+}
+
+.card-value {
+    font-size: 1.7em;
+    font-weight: bold;
+    color: #3182ce;
+}
+
+.form-section {
+    background: #ffffff;
+    margin: 32px;
+    padding: 32px;
+    border-radius: 12px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+    max-width: 500px;
+    color: #2d3748;
+    border: 1px solid #e2e8f0;
+}
+
+.form-section h2 {
+    margin-top: 0;
+    color: #2c5282;
+    font-size: 1.3em;
+    margin-bottom: 18px;
+    font-weight: bold;
+}
+
+.form-group {
+    margin-bottom: 18px;
+    display: flex;
+    flex-direction: column;
+}
+
+.form-group label {
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #2d3748;
+}
+
+.form-group input,
+.form-group select {
+    padding: 12px;
+    border: 2px solid #cbd5e0;
+    border-radius: 8px;
+    font-size: 1em;
+    background: #ffffff;
+    transition: border-color 0.2s;
+    color: #2d3748;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #4299e1;
+    outline: none;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+    color: #ffffff;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 8px;
+    font-size: 1em;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(66, 153, 225, 0.4);
+}
+
+.footer {
+    margin-left: 220px;
+    background: #ffffff;
+    color: #4a5568;
+    text-align: center;
+    padding: 18px 0;
+    font-size: 0.95em;
+    border-top: 2px solid #e2e8f0;
+    margin-top: auto;
+}
+
+/* Estilos para el login */
+.login-container {
+    max-width: 400px;
+    margin: 80px auto;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.15);
+    padding: 48px 38px 38px 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    border: 2px solid #e2e8f0;
+    position: relative;
+}
+
+.login-container img {
+    width: 100px;
+    margin-bottom: 22px;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(66, 153, 225, 0.2);
+    background: #f7fafc;
+    padding: 8px;
+}
+
+.login-container h2 {
+    color: #2c5282;
+    margin-bottom: 32px;
+    font-size: 1.7em;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.login-container .form-group {
+    width: 100%;
+    margin-bottom: 22px;
+}
+
+.login-container label {
+    color: #2d3748;
+    font-weight: 600;
+    margin-bottom: 7px;
+    display: block;
+    letter-spacing: 0.5px;
+    font-size: 1.05em;
+}
+
+.login-container input[type="text"],
+.login-container input[type="password"] {
+    width: 100%;
+    padding: 12px;
+    border: 2px solid #cbd5e0;
+    border-radius: 8px;
+    font-size: 1.08em;
+    background: #ffffff;
+    color: #2d3748;
+    transition: border-color 0.2s;
+}
+
+.login-container input[type="text"]:focus,
+.login-container input[type="password"]:focus {
+    border-color: #4299e1;
+    outline: none;
+}
+
+.login-container input[type="checkbox"] {
+    width: 18px;
+    height: 18px;
+    accent-color: #4299e1;
+    margin-right: 8px;
+}
+
+.login-container .btn-primary {
+    width: 100%;
+    background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+    color: #ffffff;
+    border: none;
+    padding: 14px 0;
+    border-radius: 8px;
+    font-size: 1.08em;
+    cursor: pointer;
+    font-weight: bold;
+    margin-top: 10px;
+    box-shadow: 0 6px 20px rgba(66, 153, 225, 0.3);
+    transition: all 0.2s;
+}
+
+.login-container .btn-primary:hover {
+    background: linear-gradient(135deg, #3182ce 0%, #2c5282 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(66, 153, 225, 0.4);
+}
+
+.login-container .footer-login {
+    margin-top: 28px;
+    text-align: center;
+    color: #4a5568;
+    font-size: 1em;
+    letter-spacing: 1px;
+}
+
+/* Estilos para la vista de pacientes */
+.dashboard h2 {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #2c5282;
+    margin-bottom: 24px;
+    letter-spacing: 1px;
+}
+
+.tabla-pacientes {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+}
+
+.tabla-pacientes th {
+    background: linear-gradient(90deg, #edf2f7 0%, #f7fafc 100%);
+    color: #4a5568;
+    font-weight: 600;
+    padding: 16px 12px;
+    text-align: left;
+    border-bottom: 2px solid #e2e8f0;
+    font-size: 0.9em;
+}
+
+.tabla-pacientes td {
+    padding: 16px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    color: #2d3748;
+    font-size: 0.9em;
+}
+
+.tabla-pacientes th a {
+    color: #4a5568;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    transition: color 0.2s;
+}
+
+.tabla-pacientes th a:hover {
+    color: #4299e1;
+}
+
+.tabla-pacientes tbody tr:hover {
+    background-color: #f7fafc;
+}
+
+/* Botones de acción */
+.btn-export {
+    background: linear-gradient(135deg, #48bb78 0%, #38a169 100%);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(72, 187, 120, 0.3);
+}
+
+.btn-export:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(72, 187, 120, 0.4);
+}
+
+.btn-update {
+    background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(66, 153, 225, 0.3);
+}
+
+.btn-update:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(66, 153, 225, 0.4);
+}
+
+@media (max-width: 900px) {
+    .dashboard {
+        flex-direction: column;
+        gap: 16px;
+        padding: 16px;
+    }
+    .form-section {
+        margin: 16px;
+        padding: 16px;
+    }
+}
+
+@media (max-width: 600px) {
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        justify-content: space-between;
+        padding: 8px 0;
+    }
+    .main-content {
+        margin-left: 0;
+    }
+    .footer {
+        margin-left: 0;
+    }
+}
